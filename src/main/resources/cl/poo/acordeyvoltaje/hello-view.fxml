@@ -1,16 +1,153 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-<?import javafx.scene.control.Button?>
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="cl.poo.acordeyvoltaje.controller.Controller">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
-    </padding>
+<BorderPane prefHeight="660.0" prefWidth="1120.0"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.poo.acordeyvoltaje.controller.MainController">
 
-    <Label fx:id="welcomeText"/>
-    <Button text="Hello!" onAction="#onHelloButtonClick"/>
-</VBox>
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12.0">
+            <padding>
+                <Insets bottom="10.0" left="18.0" right="18.0" top="14.0"/>
+            </padding>
+            <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Acorde &amp; Voltaje — Gestión de Instrumentos"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblResumen" style="-fx-font-weight: bold;" text="Total instrumentos: 0"/>
+        </HBox>
+    </top>
+
+    <left>
+        <ScrollPane fitToWidth="true" prefWidth="390.0">
+            <BorderPane.margin>
+                <Insets bottom="10.0" left="18.0" right="10.0" top="4.0"/>
+            </BorderPane.margin>
+            <VBox spacing="10.0">
+                <padding>
+                    <Insets bottom="12.0" left="12.0" right="12.0" top="12.0"/>
+                </padding>
+                <Label style="-fx-font-weight: bold;" text="Datos del Instrumento"/>
+
+                <GridPane hgap="8.0" vgap="8.0">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="115.0" prefWidth="120.0"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <Label text="Tipo:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <ComboBox fx:id="cbTipo" maxWidth="1.7976931348623157E308" onAction="#onCambiarTipo"
+                              promptText="Seleccione tipo..." GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                    <Label text="Código:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <TextField fx:id="txtCodigo" promptText="INS-1003" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                    <Label text="Marca:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <TextField fx:id="txtMarca" promptText="Ej: Fender / Moog" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                    <Label text="Modelo:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                    <TextField fx:id="txtModelo" promptText="Ej: Stratocaster" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+                    <Label text="Año (2000-2026):" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                    <TextField fx:id="txtAnio" promptText="Ej: 2024" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+                    <Label text="Estado:" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+                    <ComboBox fx:id="cbEstado" maxWidth="1.7976931348623157E308"
+                              GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+
+                    <Label text="Cliente:" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
+                    <HBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="6">
+                        <ComboBox fx:id="cbCliente" maxWidth="1.7976931348623157E308"
+                                  promptText="Seleccione cliente..." HBox.hgrow="ALWAYS"/>
+                        <Button onAction="#onNuevoCliente" text="+ Nuevo"/>
+                    </HBox>
+
+                    <Label text="Garantía:" GridPane.columnIndex="0" GridPane.rowIndex="7"/>
+                    <CheckBox fx:id="chkGarantia" text="Garantía extendida activa"
+                              GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+                </GridPane>
+
+                <Separator/>
+
+                <VBox fx:id="panelGuitarra" spacing="6.0">
+                    <Label style="-fx-font-weight: bold;" text="Especificaciones Guitarra"/>
+                    <GridPane hgap="8.0" vgap="6.0">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="115.0" prefWidth="120.0"/>
+                            <ColumnConstraints hgrow="ALWAYS"/>
+                        </columnConstraints>
+                        <Label text="Cuerdas (6-12):" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                        <TextField fx:id="txtCuerdas" promptText="6" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                        <Label text="Tipo de cuerpo:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                        <ComboBox fx:id="cbTipoCuerpo" maxWidth="1.7976931348623157E308"
+                                  GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                    </GridPane>
+                </VBox>
+
+                <Separator/>
+
+                <VBox fx:id="panelSintetizador" spacing="6.0">
+                    <Label style="-fx-font-weight: bold;" text="Especificaciones Sintetizador Modular"/>
+                    <GridPane hgap="8.0" vgap="6.0">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="115.0" prefWidth="120.0"/>
+                            <ColumnConstraints hgrow="ALWAYS"/>
+                        </columnConstraints>
+                        <Label text="Módulos (1-16):" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                        <TextField fx:id="txtModulos" promptText="4" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                        <Label text="Formato rack:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                        <ComboBox fx:id="cbFormatoRack" maxWidth="1.7976931348623157E308"
+                                  GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                    </GridPane>
+                </VBox>
+
+                <HBox spacing="8.0">
+                    <Button maxWidth="1.7976931348623157E308" onAction="#onRegistrar" text="Registrar" HBox.hgrow="ALWAYS"/>
+                    <Button maxWidth="1.7976931348623157E308" onAction="#onActualizar" text="Actualizar" HBox.hgrow="ALWAYS"/>
+                </HBox>
+                <HBox spacing="8.0">
+                    <Button maxWidth="1.7976931348623157E308" onAction="#onEliminar" text="Eliminar" HBox.hgrow="ALWAYS"/>
+                    <Button maxWidth="1.7976931348623157E308" onAction="#onLimpiar" text="Limpiar" HBox.hgrow="ALWAYS"/>
+                </HBox>
+            </VBox>
+        </ScrollPane>
+    </left>
+
+    <center>
+        <VBox spacing="10.0">
+            <BorderPane.margin>
+                <Insets bottom="10.0" left="4.0" right="18.0" top="4.0"/>
+            </BorderPane.margin>
+
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                <Label style="-fx-font-weight: bold;" text="Buscar:"/>
+                <TextField fx:id="txtBuscar" promptText="Filtrar por código, marca, modelo, tipo, estado o cliente..."
+                           HBox.hgrow="ALWAYS"/>
+            </HBox>
+
+            <TableView fx:id="tablaInstrumentos" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" prefWidth="90.0" text="Código"/>
+                    <TableColumn fx:id="colTipo" prefWidth="140.0" text="Tipo"/>
+                    <TableColumn fx:id="colMarcaModelo" prefWidth="180.0" text="Marca / Modelo"/>
+                    <TableColumn fx:id="colAnio" prefWidth="60.0" text="Año"/>
+                    <TableColumn fx:id="colCliente" prefWidth="165.0" text="Cliente"/>
+                    <TableColumn fx:id="colEstado" prefWidth="115.0" text="Estado"/>
+                    <TableColumn fx:id="colPrecio" prefWidth="115.0" text="Precio Venta"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox>
+            <padding>
+                <Insets bottom="12.0" left="18.0" right="18.0" top="2.0"/>
+            </padding>
+            <Label fx:id="lblMensaje" maxWidth="1.7976931348623157E308" HBox.hgrow="ALWAYS"/>
+        </HBox>
+    </bottom>
+</BorderPane>
