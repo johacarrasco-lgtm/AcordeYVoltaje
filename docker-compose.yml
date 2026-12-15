@@ -7,6 +7,6 @@ services:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: acorde_voltaje
     ports:
-      - "3306:3306"
+      - "3016:3306"
     volumes:
       - ./database/acorde_voltaje.sql:/docker-entrypoint-initdb.d/acorde_voltaje.sql
