@@ -1,4 +1,4 @@
-package repository;
+package cl.poo.acordeyvoltaje.repository;
 
 import cl.poo.acordeyvoltaje.dao.ClienteDao;
 import cl.poo.acordeyvoltaje.dao.MySqlClienteDao;

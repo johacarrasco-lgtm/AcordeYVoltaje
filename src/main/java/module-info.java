@@ -12,6 +12,5 @@ module cl.poo.acordeyvoltaje {
     exports cl.poo.acordeyvoltaje.model;
     exports cl.poo.acordeyvoltaje.dao;
     exports cl.poo.acordeyvoltaje.repository;
-    exports repository;
-    opens repository to javafx.fxml;
+    opens cl.poo.acordeyvoltaje.repository to javafx.fxml;
 }
